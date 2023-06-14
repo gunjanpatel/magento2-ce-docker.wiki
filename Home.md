@@ -1,0 +1,45 @@
+## Create Module
+
+Magento has special naming pattern for module.
+`<vendor>/<module_name>`
+
+1. Create `registration.php` file
+
+```php
+<?php
+
+/**
+ *
+ * Copyright © Magento. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+\Magento\Framework\Component\ComponentRegistrar::register(
+    \Magento\Framework\Component\ComponentRegistrar::MODULE,
+    // <vendor>_<module-name>
+    'Unit1_Test2',
+    __DIR__
+);
+
+```
+2. Create `etc/module.xml` file
+
+```xml
+<?xml version="1.0"?>
+<!--
+/**
+ *
+* Copyright © Magento. All rights reserved.
+* See COPYING.txt for license details.
+*/
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="Unit1_Test2" setup_version="0.0.1">
+        <sequence>
+            <module name="Unit1_Test" />
+        </sequence>
+    </module>
+</config>
+
+```
+
